@@ -1,0 +1,72 @@
+✅ 4️⃣ Data Structure Fluency Test
+
+มึงต้องอธิบายได้โดยไม่ดู:
+
+list vs tuple ต่างกันยังไง
+
+set ใช้เมื่อไหร่
+
+dict ทำงาน O(1) ยังไง
+
+mutable vs immutable คืออะไร
+
+shallow vs deep copy ต่างกันยังไง
+
+🎯 ผ่านเมื่อ:
+
+อธิบายได้ + ยก example code ได้ทันที
+
+✅ 5️⃣ Mini Project (Final Checkpoint)
+
+สร้างไฟล์ mini_project.py
+
+โจทย์:
+
+รับ text file → วิเคราะห์ → แสดงผล:
+
+จำนวนคำทั้งหมด
+
+จำนวน unique
+
+top 5 คำ
+
+average word length
+
+🎯 ผ่านเมื่อ:
+
+โครงสร้างเป็นแบบนี้
+
+project/
+ ├── main.py
+ ├── analyzer.py
+ └── sample.txt
+
+ใช้ if name == "main"
+
+ไม่มี logic ปนกันมั่ว
+
+รันแล้ว output ถูกต้อง
+
+🧠 Meta Skill Test (สำคัญสุด)
+
+ตอบคำถามนี้ให้ได้:
+
+ทำไม LLM engineer ต้อง clean code?
+
+ถ้า logic มั่วตอนนี้ อนาคต fine-tune model จะพังยังไง?
+
+ถ้า dataset ใหญ่ 1GB โค้ดแบบไหนจะพัง?
+
+ถ้าตอบ reasoning ได้ = เข้าใจจริง
+
+🏁 Definition of DONE สำหรับ Day 1–2
+
+มึงผ่าน step นี้เมื่อ:
+
+เขียน function ได้โดยไม่ต้องคิด syntax นาน
+
+อ่านโค้ดคนอื่นแล้วเข้าใจทันที
+
+Refactor โค้ดให้ดีขึ้นได้
+
+อธิบาย data structure แบบ engineer ได้
