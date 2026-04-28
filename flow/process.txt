@@ -1,0 +1,8 @@
+Input sentences.
+Seperate sentence into each words with tokenization.
+Put it into encoder.
+Change string into a meaningful vectors.
+Split out a useful vectors include an attention score and a new position of vectors.
+Send it to next layer of encoders.
+And repeat the same process for each encoders.
+Send it to each decoders layers.
