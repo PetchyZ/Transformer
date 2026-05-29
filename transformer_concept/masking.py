@@ -1,7 +1,7 @@
 import torch
 
 def make_src_mask(src, pad_idx):
-    # ตรวจสอบว่าตรงไหนไม่ใช่ Pad (ค่า 1 คือมองเห็นได้, 0 คือมองไม่ได้)
+    # check where isn't Pad (ค่า 1 คือมองเห็นได้, 0 คือมองไม่ได้)
     return (src != pad_idx).unsqueeze(1).unsqueeze(2)
 
 def make_trg_mask(trg, pad_idx):

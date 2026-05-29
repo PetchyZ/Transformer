@@ -1,10 +1,11 @@
 import torch
-from vocab import Vocabulary
-from tokenize_functions import tokenize_en, tokenize_th, raw_datasets
-from masking import make_src_mask, make_trg_mask
-from transformer_implement import Transformer
+from dataset_preparation.vocab import Vocabulary
+from dataset_preparation.tokenize_functions import tokenize_en, tokenize_th, raw_datasets
+from transformer_concept.masking import make_src_mask, make_trg_mask
+from transformer_concept.transformer_call import Transformer
 
 def translate(model, sentence, en_vocab, th_vocab, device, max_len=100):
+    #change model status into inference mode (stop doing dropout calculation). 
     model.eval()
 
     #prepare english sentence
@@ -24,6 +25,7 @@ def translate(model, sentence, en_vocab, th_vocab, device, max_len=100):
         trg_mask = make_trg_mask(trg_tensor, th_vocab.stoi['<pad>'])
 
         #Use decoder to predict a next word
+        #torch.no_grad = don't change the weight on the model (stop doing gradient calculation).
         with torch.no_grad():
             output = model.decoder(trg_tensor, enc_src, src_mask, trg_mask)
 
@@ -42,7 +44,7 @@ def translate(model, sentence, en_vocab, th_vocab, device, max_len=100):
     #remove special tokens before illustrate result output
     return "".join(translated_words).replace('<sos>','').replace('<eos>','').replace('<pad>', '')        
 
-# --- วิธีการเรียกใช้งาน ---
+# --- Testing ---
 train_data = raw_datasets["train"].select(range(10000))
 en_sentences = [item['translation']['en'] for item in train_data]
 th_sentences = [item['translation']['th'] for item in train_data]
@@ -65,12 +67,12 @@ model = Transformer(
 
 
 
-# 1. โหลดน้ำหนักโมเดล
+# 1. load the weights of model
 checkpoint = torch.load("my_transformer.pth", weights_only=False)
 model.load_state_dict(checkpoint['state_dict'])
 en_vocab = checkpoint['en_vocab']
 th_vocab = checkpoint['th_vocab']
 
-# 2. ลองแปล
+# 2. testing translation
 result = translate(model, "I love AI engineering", en_vocab, th_vocab, device)
 print(f"ผลลัพธ์: {result}")

@@ -11,7 +11,7 @@ class TransformerDecoder(nn.Module):
         self.pos_encoding = PositionalEncoding(d_model, max_len)
         self.dropout = nn.Dropout(dropout)
         
-        # สร้างกองทัพ Decoder Blocks
+        # Create layers of Decoder Block
         self.layers = nn.ModuleList([
             DecoderBlock(d_model, num_heads, d_ff, dropout)
             for _ in range(num_layers)
@@ -22,7 +22,7 @@ class TransformerDecoder(nn.Module):
         x = self.pos_encoding(x)
         x = self.dropout(x)
 
-        # วิ่งผ่านแต่ละชั้น (ส่ง enc_output เข้าไปทุกชั้นด้วย!)
+        # run though each decoders (send enc_output into each decoders too.)
         for layer in self.layers:
             x = layer(x, enc_output, src_mask, trg_mask)
             

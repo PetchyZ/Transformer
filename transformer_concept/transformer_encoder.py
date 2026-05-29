@@ -1,39 +1,46 @@
 from positional_concept.positional_encoding import PositionalEncoding
-from transformer_concept.transformer_block import TransformerBlock
+from encoder_concept.encoder_block import EncoderBlock
 import torch.nn as nn
+import math
 
 class TransformerEncoder(nn.Module):
     def __init__(self, vocab_size, d_model, num_layers, num_heads, d_ff, max_len, dropout=0.1):
         super().__init__()
-        # ต้องมี Embedding เพื่อเปลี่ยนเลข index เป็น vector
-        self.embedding = nn.Embedding(vocab_size, d_model) 
-        self.pos_encoding = PositionalEncoding(d_model, max_len)
-        self.dropout = nn.Dropout(dropout) # เพิ่ม Dropout เพื่อความเสถียร
+        '''
+        Variable
+        vocab_size is maximum size of vocab
+        d_model is dimension of vectors
+        num_layers is number of encoder layers
+        d_ff is dimension of feed forward 
+        max_len is maximum len of sentences
+        dropout is percentage of random number will get replaced by zero (prevent overfitting) 
+
+        ''' 
         
-        # 1. สร้างตัวแปลงคำเป็นตัวเลข (Embedding)
+        # First, Create an embedding (Embedding)
         self.embedding = nn.Embedding(vocab_size, d_model)
         
-        # 2. สร้างเข็มทิศตำแหน่ง
-        self.pos_encoding = PositionalEncoding(d_model)
+        # Secondly, Create positional Encoding
+        self.pos_encoding = PositionalEncoding(d_model, max_len)
         
-        # 3. สร้างกองทัพ Transformer Blocks (ใช้ ModuleList)
+        # Create a list of Encoder block using Module list
         self.layers = nn.ModuleList([
-            TransformerBlock(d_model, num_heads, d_ff, dropout) 
+            EncoderBlock(d_model, num_heads, d_ff, dropout) 
             for _ in range(num_layers)
         ])
         
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, mask=None):
-        # จังหวะที่ 1: แปลงคำเป็น Vector
-        x = self.embedding(x)
+        # step 1: convert value into a Vector
+        x = self.embedding(x) * math.sqrt(self.d_model)
         
-        # จังหวะที่ 2: ใส่ตำแหน่ง (ใช้ตัวที่เราเพิ่งเขียนเสร็จ!)
+        # step 2: add position from positional encoding
         x = self.pos_encoding(x)
         
         x = self.dropout(x)
 
-        # จังหวะที่ 3: วิ่งผ่าน Block ต่างๆ ทีละชั้น
+        # step 3: run model through Encoder Block for each layers
         for layer in self.layers:
             x = layer(x, mask)
             

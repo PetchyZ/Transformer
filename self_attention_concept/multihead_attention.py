@@ -50,7 +50,7 @@ class MultiHeadAttention(nn.Module): #inheritant module class
         
         return self.fc_out(out), attention_weights
 
-# # --- ส่วนทดสอบ (ถ้าเติมถูก Code ด้านล่างต้องรันผ่าน) ---
+# # --- Testing ---
 # model = MultiHeadAttention(d_model=512, num_heads=8)
 # test_input = torch.randn(1, 10, 512) # (batch, seq_len, d_model)
 # output = model(test_input, test_input, test_input)
